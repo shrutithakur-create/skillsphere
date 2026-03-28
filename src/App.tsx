@@ -44,13 +44,16 @@ interface SkillNode {
   category: 'Frontend' | 'Backend' | 'Design' | 'DevOps' | 'Data';
 }
 
-// --- Mock Data ---
-const MOCK_JOBS: Job[] = [
-  { id: '1', title: 'Senior React Engineer', company: 'Nexus Tech', skills: ['React', 'TypeScript', 'Tailwind'], match: 98 },
-  { id: '2', title: 'Full Stack Developer', company: 'Aether Systems', skills: ['Node.js', 'PostgreSQL', 'React'], match: 85 },
-  { id: '3', title: 'Product Designer', company: 'Studio Bloom', skills: ['Figma', 'UI/UX', 'Prototyping'], match: 92 },
-  { id: '4', title: 'DevOps Architect', company: 'CloudScale', skills: ['Docker', 'Kubernetes', 'AWS'], match: 78 },
-];
+import { useEffect, useState } from "react";
+
+const [jobs, setJobs] = useState([]);
+
+useEffect(() => {
+  fetch("http://localhost:5000/api/jobs")
+    .then(res => res.json())
+    .then(data => setJobs(data))
+    .catch(err => console.log(err));
+}, []);
 
 const SKILL_CATEGORIES = ['Technical', 'Creative', 'Leadership'] as const;
 type SkillCategory = typeof SKILL_CATEGORIES[number];
